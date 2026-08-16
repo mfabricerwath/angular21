@@ -1,26 +1,24 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';  // ← IMPORT THIS FOR *ngIf
 
 @Component({
   selector: 'app-template-form',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [
+    FormsModule,
+    CommonModule  // ← REQUIRED for *ngIf, *ngFor, json pipe, etc.
+  ],
   templateUrl: './template-form.html',
-  styleUrl: './template-form.css',
+  styleUrls: ['./template-form.css']
 })
 export class TemplateForm {
-
-  empObj={
-    empName:'',
-    empRole:'',
-    empId:'',
-    empSalary:0,
-    empPhone:'',
-    empIsActive:false
-  }
-
-  onSubmit(){
-    console.log(this.empObj);
-  }
+  empObj = {
+    empName: '',
+    empRole: '',
+    empId: '',
+    empSalary: 0,
+    empPhone: '',
+    empIsActive: false
+  };
 }

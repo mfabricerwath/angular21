@@ -1,134 +1,215 @@
 <div class="container mt-4">
-  <div class="card shadow">
-    <div class="card-header bg-primary text-white">
-      <h4 class="mb-0">Employee Registration Form</h4>
-    </div>
-    <div class="card-body">
-      <form>
-        <!-- Employee Name - Text Input -->
-        <div class="mb-3">
-          <label for="empName" class="form-label fw-bold">Employee Name</label>
-          <input 
-            type="text" 
-            class="form-control" 
-            id="empName" 
-            placeholder="Enter full name"
-            [(ngModel)]="empObj.empName"
-            name="empName"
-          >
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-8 col-xl-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Employee Registration Form</h4>
         </div>
+        <div class="card-body">
+          <form #employeeForm="ngForm">
+            
+            <!-- Employee Name -->
+            <div class="mb-3">
+              <label for="empName" class="form-label fw-bold">Employee Name</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="empName" 
+                required 
+                minlength="5" 
+                maxlength="50"
+                placeholder="Enter full name"
+                [(ngModel)]="empObj.empName"
+                name="empName"
+                #empName="ngModel"
+                [class.is-invalid]="empName.invalid && (empName.dirty || empName.touched)"
+              >
+              
+              <!-- ✅ REPLACED *ngIf with @if -->
+              @if (empName.invalid && (empName.dirty || empName.touched)) {
+                <div class="text-danger">
+                  @if (empName.errors?.['required']) {
+                    <small>⚠️ Employee name is required</small>
+                  }
+                  @if (empName.errors?.['minlength']) {
+                    <small>⚠️ Name must be at least 5 characters</small>
+                  }
+                  @if (empName.errors?.['maxlength']) {
+                    <small>⚠️ Name cannot exceed 50 characters</small>
+                  }
+                </div>
+              }
+              
+              <!-- Debug: Show errors -->
+              @if (empName.errors) {
+                <div class="text-warning small mt-1">
+                  <strong>Debug:</strong> {{ empName.errors | json }}
+                </div>
+              }
+            </div>
 
-        <!-- Employee Role - Dropdown -->
-        <div class="mb-3">
-          <label for="empRole" class="form-label fw-bold">Employee Role</label>
-          <select 
-            class="form-select" 
-            id="empRole"
-            [(ngModel)]="empObj.empRole"
-            name="empRole"
-          >
-            <option value="" disabled selected>Select role</option>
-            <option value="Developer">Developer</option>
-            <option value="Designer">Designer</option>
-            <option value="Manager">Manager</option>
-            <option value="Tester">Tester</option>
-            <option value="Analyst">Analyst</option>
-            <option value="Admin">Admin</option>
-          </select>
-        </div>
+            <!-- Employee Role -->
+            <div class="mb-3">
+              <label for="empRole" class="form-label fw-bold">Employee Role</label>
+              <select 
+                class="form-select" 
+                id="empRole"
+                [(ngModel)]="empObj.empRole"
+                name="empRole"
+                required
+                #empRole="ngModel"
+                [class.is-invalid]="empRole.invalid && (empRole.dirty || empRole.touched)"
+              >
+                <option value="" disabled selected>Select role</option>
+                <option value="Developer">Developer</option>
+                <option value="Designer">Designer</option>
+                <option value="Manager">Manager</option>
+                <option value="Tester">Tester</option>
+                <option value="Analyst">Analyst</option>
+                <option value="Admin">Admin</option>
+              </select>
+              
+              <!-- ✅ REPLACED *ngIf with @if -->
+              @if (empRole.invalid && (empRole.dirty || empRole.touched)) {
+                <div class="text-danger">
+                  <small>⚠️ Please select a role</small>
+                </div>
+              }
+            </div>
 
-        <!-- Employee ID - Text Input -->
-        <div class="mb-3">
-          <label for="empId" class="form-label fw-bold">Employee ID</label>
-          <input 
-            type="text" 
-            class="form-control" 
-            id="empId" 
-            placeholder="Enter employee ID (e.g., EMP-001)"
-            [(ngModel)]="empObj.empId"
-            name="empId"
-          >
-        </div>
+            <!-- Employee ID -->
+            <div class="mb-3">
+              <label for="empId" class="form-label fw-bold">Employee ID</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="empId" 
+                placeholder="Enter employee ID (e.g., EMP-001)"
+                [(ngModel)]="empObj.empId"
+                name="empId"
+                required
+                #empId="ngModel"
+                [class.is-invalid]="empId.invalid && (empId.dirty || empId.touched)"
+              >
+              
+              <!-- ✅ REPLACED *ngIf with @if -->
+              @if (empId.invalid && (empId.dirty || empId.touched)) {
+                <div class="text-danger">
+                  <small>⚠️ Employee ID is required</small>
+                </div>
+              }
+            </div>
 
-        <!-- Employee Salary - Number Input -->
-        <div class="mb-3">
-          <label for="empSalary" class="form-label fw-bold">Employee Salary</label>
-          <div class="input-group">
-            <span class="input-group-text">$</span>
-            <input 
-              type="number" 
-              class="form-control" 
-              id="empSalary" 
-              placeholder="Enter salary amount"
-              [(ngModel)]="empObj.empSalary"
-              name="empSalary"
-              min="0"
-              step="0.01"
-            >
+            <!-- Employee Salary -->
+            <div class="mb-3">
+              <label for="empSalary" class="form-label fw-bold">Employee Salary</label>
+              <div class="input-group">
+                <span class="input-group-text">BIF</span>
+                <input 
+                  type="number" 
+                  class="form-control" 
+                  id="empSalary" 
+                  placeholder="Enter salary amount"
+                  [(ngModel)]="empObj.empSalary"
+                  name="empSalary"
+                  min="0"
+                  step="0.01"
+                  required
+                  #empSalary="ngModel"
+                  [class.is-invalid]="empSalary.invalid && (empSalary.dirty || empSalary.touched)"
+                >
+              </div>
+              
+              <!-- ✅ REPLACED *ngIf with @if -->
+              @if (empSalary.invalid && (empSalary.dirty || empSalary.touched)) {
+                <div class="text-danger">
+                  @if (empSalary.errors?.['required']) {
+                    <small>⚠️ Salary is required</small>
+                  }
+                  @if (empSalary.errors?.['min']) {
+                    <small>⚠️ Salary must be greater than 0</small>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Employee Phone -->
+            <div class="mb-3">
+              <label for="empPhone" class="form-label fw-bold">Employee Phone</label>
+              <input 
+                type="tel" 
+                class="form-control" 
+                id="empPhone" 
+                placeholder="Enter phone number"
+                [(ngModel)]="empObj.empPhone"
+                name="empPhone"
+                required
+                #empPhone="ngModel"
+                [class.is-invalid]="empPhone.invalid && (empPhone.dirty || empPhone.touched)"
+              >
+              
+              <!-- ✅ REPLACED *ngIf with @if -->
+              @if (empPhone.invalid && (empPhone.dirty || empPhone.touched)) {
+                <div class="text-danger">
+                  @if (empPhone.errors?.['required']) {
+                    <small>⚠️ Phone number is required</small>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Employee Status -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Employee Status</label>
+              <div class="mt-2">
+                <div class="form-check form-check-inline">
+                  <input 
+                    class="form-check-input" 
+                    type="radio" 
+                    name="empIsActive" 
+                    id="activeTrue" 
+                    [value]="true"
+                    [(ngModel)]="empObj.empIsActive"
+                  >
+                  <label class="form-check-label" for="activeTrue">
+                    <span class="badge bg-success">Active</span>
+                  </label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input 
+                    class="form-check-input" 
+                    type="radio" 
+                    name="empIsActive" 
+                    id="activeFalse" 
+                    [value]="false"
+                    [(ngModel)]="empObj.empIsActive"
+                  >
+                  <label class="form-check-label" for="activeFalse">
+                    <span class="badge bg-danger">Inactive</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-flex gap-2 mt-4">
+              <button type="submit" class="btn btn-primary" [disabled]="employeeForm.invalid">
+                <i class="bi bi-save"></i> Save Employee
+              </button>
+              <button type="reset" class="btn btn-secondary">
+                <i class="bi bi-arrow-counterclockwise"></i> Reset
+              </button>
+            </div>
+
+          </form>
+
+          <!-- Display form data -->
+          <div class="mt-4 p-3 bg-light rounded">
+            <h6 class="text-muted">Form Data Preview:</h6>
+            <pre class="mb-0">{{ empObj | json }}</pre>
+            <small class="text-muted">Form valid: {{ employeeForm.valid }}</small>
           </div>
         </div>
-
-        <!-- Employee Phone - Text Input -->
-        <div class="mb-3">
-          <label for="empPhone" class="form-label fw-bold">Employee Phone</label>
-          <input 
-            type="tel" 
-            class="form-control" 
-            id="empPhone" 
-            placeholder="Enter phone number (e.g., +1 234 567 8900)"
-            [(ngModel)]="empObj.empPhone"
-            name="empPhone"
-          >
-        </div>
-
-        <!-- Employee Active Status - Radio Buttons -->
-        <div class="mb-3">
-          <label class="form-label fw-bold">Employee Status</label>
-          <div class="mt-2">
-            <div class="form-check form-check-inline">
-              <input 
-                class="form-check-input" 
-                type="radio" 
-                name="empIsActive" 
-                id="activeTrue" 
-                [value]="true"
-                [(ngModel)]="empObj.empIsActive"
-              >
-              <label class="form-check-label" for="activeTrue">
-                <span class="badge bg-success">Active</span>
-              </label>
-            </div>
-            <div class="form-check form-check-inline">
-              <input 
-                class="form-check-input" 
-                type="radio" 
-                name="empIsActive" 
-                id="activeFalse" 
-                [value]="false"
-                [(ngModel)]="empObj.empIsActive"
-              >
-              <label class="form-check-label" for="activeFalse">
-                <span class="badge bg-danger">Inactive</span>
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Form Actions -->
-        <div class="d-flex gap-2 mt-4">
-          <button type="submit" class="btn btn-primary">
-            <i class="bi bi-save"></i> Save Employee
-          </button>
-          <button type="reset" class="btn btn-secondary">
-            <i class="bi bi-arrow-counterclockwise"></i> Reset
-          </button>
-        </div>
-      </form>
-
-      <!-- Display current form data (for debugging) -->
-      <div class="mt-4 p-3 bg-light rounded">
-        <h6 class="text-muted">Form Data Preview:</h6>
-        <pre class="mb-0">{{ empObj | json }}</pre>
       </div>
     </div>
   </div>
