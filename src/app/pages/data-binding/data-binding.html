@@ -1,0 +1,20 @@
+<h1>{{deptName}}</h1>
+
+<input type="text" [value]="deptName" placeholder="Enter Department Name" />
+
+<p [class]="className"> Data binding </p>
+
+<input  [type]="inputType" />
+
+<button (click)="showMessage()">Show Message</button>
+
+<select (change)="cityChange()">
+  <option value="bjm">Bujumbura</option>
+  <option value="gtg">Gitega</option>
+  <option value="btn">Butanyerera</option>
+  <option value="bhm">Buhumuza</option>
+</select>
+ <hr />
+
+ <input type="text" [(ngModel)]="deptName" placeholder="Enter Department Name" />
+ 

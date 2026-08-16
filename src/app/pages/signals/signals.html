@@ -1,0 +1,14 @@
+<p>Departement Name:{{ depName() }}</p>
+<p>Department ID: {{ depId() }}</p>
+<p>Employee Name: {{ emp().name }}</p>
+<p>Employee Birth Year: {{ emp().birthYear }}</p>
+<p>Employee ID: {{ emp().id }}</p>
+
+<p>Department List:</p>
+<ul>
+  @for (dep of depList(); track dep.id) {
+        <li>{{ dep.name }} (ID: {{ dep.id }})</li>
+      } @empty {
+        <li>No departments found</li>
+      }
+</ul>

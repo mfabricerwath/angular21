@@ -1,0 +1,24 @@
+
+<div [ngClass]="myclass">   Bonjour </div>
+<br>
+<br>
+<button class="btn" (click)="toogleWhenActive()"  [ngClass]="isActive == true ? 'btn-success':'btn-danger'">Click me</button>
+<div class="row">
+    input: <input type="number" [(ngModel)]="marks" class="form-control">
+</div>
+<div class="row">
+    <p [ngClass]="marks <= 50 ? 'text-success' : 'text-danger'">
+        Marks : {{marks}}
+    </p>
+</div>
+
+<div class="row">
+    <input type="text" [(ngModel)]="background">
+</div>
+
+<div [ngStyle]="{'background-color':background}">
+    <p> hello style class</p>
+</div>
+<div [ngStyle]="myCss">
+    Hello class
+</div>
