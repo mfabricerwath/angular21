@@ -2,7 +2,7 @@
   <div class="row justify-content-center">
     <div class="col-12 col-sm-8 col-md-8 col-lg-8 col-xl-8">
       <div class="card shadow">
-        <div class="card-header bg-primary text-white">
+        <div class="card-header bg-success text-white">
           <h4 class="mb-0">Employee Registration Form</h4>
         </div>
         <div class="card-body">
@@ -40,12 +40,13 @@
                 </div>
               }
               
-              <!-- Debug: Show errors -->
+              <!-- Debug: Show errors
               @if (empName.errors) {
                 <div class="text-warning small mt-1">
                   <strong>Debug:</strong> {{ empName.errors | json }}
                 </div>
               }
+                 -->
             </div>
 
             <!-- Employee Role -->
@@ -203,12 +204,13 @@
 
           </form>
 
-          <!-- Display form data -->
+          <!-- Display form data 
           <div class="mt-4 p-3 bg-light rounded">
             <h6 class="text-muted">Form Data Preview:</h6>
             <pre class="mb-0">{{ empObj | json }}</pre>
             <small class="text-muted">Form valid: {{ employeeForm.valid }}</small>
           </div>
+          -->
         </div>
       </div>
     </div>
