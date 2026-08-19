@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee form · Bootstrap</title>
+ 
+  <style>
+    .form-container {
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: #f8f9fa;
+      border-radius: 1.5rem;
+      box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.08);
+    }
+    .form-label {
+      font-weight: 500;
+    }
+  </style>
+</head>
+<!-- No <body> tag – just the form container as a direct child -->
+<div class="container form-container">
+  <h4 class="mb-4 text-primary">👤 Employee details</h4>
+  <form [formGroup]="empForm" #empForm1="ngForm">
+    <!-- ===== NAME ===== -->
+    <div class="mb-3">
+      <label for="empName" class="form-label">Full name</label>
+      <input type="text" class="form-control" formControlName="name" id="empName" placeholder="Ecrivez votre nom ici" required>
+      <div class="text-danger">
+      @if(empForm.controls['name'].touched || empForm.controls['name'].dirty) {
+        @if(empForm.controls['name'].errors?.['required']){
+            <span>This is required</span>
+        }
+        @if(empForm.controls['name'].errors?.['minlength']){
+            <span>Min 4 characters are required</span>
+        }
+       }
+       </div>
+    </div>
+
+    <!-- ===== ROLE (dropdown) ===== -->
+    <div class="mb-3">
+      <label for="empRole" class="form-label">Role</label>
+      <select class="form-select" id="empRole" formControlName="role" >
+        <option selected disabled value="">– select role –</option>
+        <option value="developer">Developer</option>
+        <option value="designer">Designer</option>
+        <option value="manager">Manager</option>
+        <option value="analyst">Analyst</option>
+        <option value="intern">Intern</option>
+      </select>
+    </div>
+
+    <!-- ===== DEPARTMENT (radio) ===== -->
+    <fieldset class="mb-3">
+      <legend class="form-label" style="font-size:1rem; margin-bottom:0.5rem;">Department</legend>
+      <div class="d-flex flex-wrap gap-3">
+        <div class="form-check">
+          <input class="form-check-input" type="radio" formControlName="departement"  id="deptIT" value="IT" checked>
+          <label class="form-check-label" for="deptIT">IT / Digital</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" formControlName="departement"  id="deptHR" value="HR">
+          <label class="form-check-label" for="deptHR">Human Resources</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" formControlName="departement"  id="deptFinance" value="Finance">
+          <label class="form-check-label" for="deptFinance">Finance</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" formControlName="departement" id="deptMarketing" value="Marketing">
+          <label class="form-check-label" for="deptMarketing">Marketing</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ===== SALARY (textbox with prefix) ===== -->
+    <div class="mb-4">
+      <label for="empSalary" class="form-label">Salary (TND)</label>
+      <div class="input-group">
+        <span class="input-group-text">TND</span>
+        <input type="text" class="form-control" formControlName="salary" id="empSalary" placeholder="e.g. 2800" aria-label="Salary amount">
+      </div>
+      <div class="form-text">Enter monthly gross salary.</div>
+    </div>
+
+    <!-- ===== ACTION BUTTONS ===== -->
+    <div class="d-flex gap-2">
+      <button type="submit" [disabled]="empForm1.invalid" class="btn btn-primary px-4">Submit</button>
+      <button type="reset" class="btn btn-outline-secondary">Reset</button>
+    </div>
+  </form>
+  <hr class="my-4">
+  <p class="text-muted small mb-0">Bootstrap 5 · fields: name (text), role (dropdown), dept (radio), salary (text)</p>
+</div>
+
+<!-- Bootstrap JS (optional, for any toggles etc.) 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> -->
+</html>
